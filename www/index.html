@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalima — lire en anglais</title>
+<style>
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(fonts/andika-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(fonts/andika-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:400;font-display:swap;src:url(fonts/baloo-bhaijaan-2-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:400;font-display:swap;src:url(fonts/baloo-bhaijaan-2-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:600;font-display:swap;src:url(fonts/baloo-bhaijaan-2-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:600;font-display:swap;src:url(fonts/baloo-bhaijaan-2-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:800;font-display:swap;src:url(fonts/baloo-bhaijaan-2-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:800;font-display:swap;src:url(fonts/baloo-bhaijaan-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-024F,U+2000-206F}
+/* VOICE: calme, encourageant, une page de livre qu'on touche
+   IDEA: un livre de poche annoté au surligneur orange
+   PICTURE: la page de lecture elle-même + couvertures dessinées
+   COLOUR and TYPE: encre sarcelle profonde, papier blanc, surligneur orange, vert "j'apprends"; Literata pour le texte, Rubik pour l'interface et l'arabe
+   LAYOUT: barre de progrès en haut, page de livre centrée, fiche mot flottante */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f1,#0c1517);--paper:light-dark(#ffffff,#152326);--ink:light-dark(#12262b,#e7efee);--mute:light-dark(#5b6f73,#93a7aa);
+--teal:#0e3b43;--teal2:light-dark(#d8e8e8,#1d3a40);--hi:#f6a04d;--hiS:light-dark(#ffe2c4,#5a3a1b);--go:#1fa866;--know:#f2b632;--line:light-dark(#dde5e4,#25383c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.top{background:var(--teal);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;position:sticky;top:0;z-index:5}
+.brand{font-weight:700;font-size:22px;display:flex;gap:10px;align-items:center;margin-inline-end:auto}
+.brand small{font-weight:400;font-size:13px;opacity:.75;display:block}
+.stat{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.stat b{font-size:18px}
+.ring{width:40px;height:40px}
+nav{display:flex;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:500;font-size:15px}
+nav a.on{background:rgba(255,255,255,.16)}
+main{max-width:1000px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) calc(80px + env(safe-area-inset-bottom))}
+select{font:inherit;min-height:40px;border-radius:99px;border:0;padding:0 12px;background:var(--teal2);color:var(--ink);max-width:100%}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 24px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--paper);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-align:start;padding:0;color:inherit}
+.card svg{display:block;width:100%;height:150px}
+.card .in{padding:14px 16px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--teal2);margin-inline-end:6px}
+.paste{background:var(--paper);border:1px dashed var(--mute);border-radius:18px;padding:16px;margin-top:28px}
+textarea{width:100%;min-height:120px;font:16px/1.5 Andika,"Baloo Bhaijaan 2",sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.pri{background:var(--go);color:#fff;font-weight:500}
+.sec{background:var(--teal2);color:var(--ink)}
+.page{position:relative;background:var(--paper);border-radius:24px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.35);padding:clamp(20px,4vw,48px);border:4px solid var(--paper)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;align-items:center}
+.tools .sp{margin-inline-start:auto;color:var(--mute);font-size:14px}
+.text{font-family:Andika,"Baloo Bhaijaan 2",sans-serif;font-size:var(--fs,24px);line-height:1.95;letter-spacing:.01em;word-spacing:.06em;max-width:62ch}
+.text p{margin:0 0 1.1em;padding:6px 10px;border-radius:14px;transition:background .3s}
+.text p.now{background:var(--teal2)}
+.stage{position:relative;border-radius:24px;overflow:hidden;margin-bottom:-40px;aspect-ratio:1000/340;max-height:360px;width:100%}
+.stage svg{display:block;width:100%;height:100%}
+.stage h1{position:absolute;left:clamp(14px,3vw,32px);bottom:56px;margin:0;color:#fff;font-size:clamp(24px,5vw,46px);text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.stage .ar{position:absolute;right:clamp(14px,3vw,32px);top:14px;color:#fff;font-size:clamp(16px,3vw,24px);text-shadow:0 2px 8px rgba(0,0,0,.5)}
+body.story{background:var(--sbg);background-image:var(--pat);background-size:180px}
+.player{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin:0 0 18px}
+.player .play{width:60px;height:60px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--go);color:#fff;flex:none}
+.tempo{display:flex;align-items:center;gap:8px;flex:1 1 170px}
+.tempo input{flex:1;accent-color:var(--go);height:32px}
+.tempo b{min-width:3.2em;text-align:end;font-variant-numeric:tabular-nums}
+.voices{display:flex;gap:6px;flex-wrap:wrap}
+.voices button{min-height:38px;padding:0 12px;border-radius:99px;background:var(--teal2);color:var(--ink);font-size:14px}
+.voices button.on{background:var(--teal);color:#fff}
+.w{cursor:pointer;border-radius:4px;padding:1px 1px;transition:background .15s}
+.w:hover{background:var(--teal2)}
+.w.g{font-weight:700}
+.w.l{background:var(--hiS);box-shadow:inset 0 -3px 0 var(--hi)}
+.w.k{font-weight:400}
+.w.sel{background:var(--hi);color:#1a1006}
+.w.rd{background:#bfe6d2;color:#062b18}
+.hint{font-size:14px;color:var(--mute);margin:-6px 0 16px}
+.pop{position:fixed;z-index:20;width:min(92vw,300px);background:var(--paper);border-radius:16px;box-shadow:0 18px 50px -10px rgba(0,0,0,.45);border:1px solid var(--line);overflow:hidden;display:none}
+.pop.on{display:block}
+.pop .hd{padding:14px 16px 10px}
+.pop .wd{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:700}
+.say{min-height:36px;width:36px;padding:0;border-radius:50%;background:var(--teal2);display:grid;place-items:center;color:var(--ink)}
+.ipa{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.ar{font-size:24px;direction:rtl;text-align:right;font-weight:500}
+.fr{font-size:16px;color:var(--mute)}
+.pop .bt{display:grid;grid-template-columns:1fr 1fr}
+.pop .bt button{border-radius:0;min-height:50px;font-weight:500;line-height:1.15}
+.pop .bt small{display:block;font-weight:400;font-size:12px}
+.b-l{background:var(--go);color:#fff}.b-k{background:var(--know);color:#2a1d00}
+.load{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--go);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.list{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.it .en{font-weight:700}
+.it .ar{font-size:19px}
+.x{background:none;color:var(--mute);min-height:40px;padding:0 10px}
+.empty{background:var(--paper);border-radius:18px;padding:28px;text-align:center;color:var(--mute)}
+.flash{background:var(--paper);border-radius:22px;min-height:240px;display:grid;place-items:center;text-align:center;padding:24px;border:1px solid var(--line);cursor:pointer;margin-bottom:12px}
+.flash .big{font-size:clamp(30px,6vw,44px);font-weight:700;font-family:Andika,"Baloo Bhaijaan 2",sans-serif}
+.seg{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.seg button.on{background:var(--teal);color:#fff}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:600px){.top{padding-top:calc(10px + env(safe-area-inset-top))!important}.stage{aspect-ratio:auto;height:230px}.stage h1{bottom:52px;font-size:26px;right:14px}.top{padding:10px 14px}.brand small{display:none}nav a{padding:8px 10px;font-size:14px}.it{grid-template-columns:minmax(0,1fr) auto}.it .fr{grid-column:1}.it .ar{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.load{animation:none}.w{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 6c4-2 8-2 12 1v18c-4-3-8-3-12-1z" fill="#f6a04d"/><path d="M27 6c-4-2-8-2-12 1v18c4-3 8-3 12-1z" fill="#fff"/></svg><div>Kalima<small>اقرأ بالإنجليزية · 10 دقائق في اليوم</small></div></div>
+  <div class="stat"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="5"/><circle id="ringV" cx="20" cy="20" r="16" fill="none" stroke="#f6a04d" stroke-width="5" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" transform="rotate(-90 20 20)"/></svg><div><b id="mins">0</b> / 10 min<br><span style="opacity:.75">aujourd'hui</span></div></div>
+  <div class="stat"><b id="nw">+0</b> mots<br>appris</div>
+  <nav><a href="#library" data-v="library">Livres</a><a href="#words" data-v="words">Mes mots</a></nav>
+</header>
+<main id="app"></main>
+<div class="pop" id="pop" role="dialog" aria-label="Traduction"></div>
+
+<script>
+{
+/* ---------- Dictionnaire intégré : forme → [lemme, API, arabe, français] ---------- */
+const G={};
+const add=(forms,e)=>forms.split(',').forEach(f=>G[f.trim()]=e);
+[
+['silent','silent','ˈsaɪlənt','صامت، هادئ','silencieux'],
+['autumn','autumn','ˈɔːtəm','الخريف','automne'],
+['alone','alone','əˈləʊn','وحيدًا','seul'],
+['empty','empty','ˈɛmpti','فارغ','vide'],
+['wall,walls','wall','wɔːl','جدار، حائط','mur'],
+['crack','crack','kræk','شقّ، صدع','fissure'],
+['roof','roof','ruːf','سقف','toit'],
+['lake','lake','leɪk','بحيرة','lac'],
+['pale','pale','peɪl','شاحب','pâle'],
+['shaking,shake','to shake','tə ʃeɪk','يرتجف، يهتزّ','trembler'],
+['strange','strange','streɪndʒ','غريب','étrange'],
+['power','power','ˈpaʊə','قوّة، سلطة','pouvoir'],
+['mind','mind','maɪnd','عقل','esprit'],
+['escape','to escape','tʊ ɪˈskeɪp','يهرب، ينجو','échapper'],
+['influence','influence','ˈɪnfluəns','تأثير','influence'],
+['voice','voice','vɔɪs','صوت','voix'],
+['fear','fear','fɪə','خوف','peur'],
+['truly','truly','ˈtruːli','حقًّا','vraiment'],
+['believed,believe','to believe','tə bɪˈliːv','أن يؤمن، يصدّق','croire'],
+['heavy','heavy','ˈhɛvi','ثقيل','lourd'],
+['distant','distant','ˈdɪstənt','بعيد','lointain'],
+['echo','echo','ˈɛkəʊ','صدى','écho'],
+['hall,halls','hall','hɔːl','ممرّ، قاعة','couloir, salle'],
+['breathing,breathe','to breathe','tə briːð','أن يتنفّس','respirer'],
+['storm','storm','stɔːm','عاصفة','tempête'],
+['screamed,scream','to scream','tə skriːm','يصرخ','hurler'],
+['trembled,tremble','to tremble','tə ˈtrɛmbl','يرتعش','trembler'],
+['suddenly','suddenly','ˈsʌdənli','فجأة','soudain'],
+['sank,sink','to sink','tə sɪŋk','يغرق','couler, sombrer'],
+['hungry','hungry','ˈhʌŋɡri','جائع','affamé'],
+['fox','fox','fɒks','ثعلب','renard'],
+['quiet','quiet','ˈkwaɪət','هادئ','calme'],
+['field','field','fiːld','حقل','champ'],
+['tired','tired','ˈtaɪəd','متعب','fatigué'],
+['thirsty','thirsty','ˈθɜːsti','عطشان','assoiffé'],
+['stomach','stomach','ˈstʌmək','معدة، بطن','ventre'],
+['vine','vine','vaɪn','كرمة','vigne'],
+['grapes,grape','grape','ɡreɪp','عنب','raisin'],
+['hung,hang','to hang','tə hæŋ','يتدلّى، يعلّق','pendre'],
+['round','round','raʊnd','مستدير','rond'],
+['sweet','sweet','swiːt','حلو','sucré, doux'],
+['juice','juice','dʒuːs','عصير','jus'],
+['jumped,jump','to jump','tə dʒʌmp','يقفز','sauter'],
+['missed,miss','to miss','tə mɪs','يُخطئ الهدف','rater'],
+['tried,try','to try','tə traɪ','يحاول','essayer'],
+['fell,fall','to fall','tə fɔːl','يسقط','tomber'],
+['lifted,lift','to lift','tə lɪft','يرفع','lever'],
+['nose','nose','nəʊz','أنف','nez'],
+['sour','sour','ˈsaʊə','حامض','aigre, acide'],
+['easy','easy','ˈiːzi','سهل','facile'],
+['hate','to hate','tə heɪt','يكره','détester'],
+['snow','snow','snəʊ','ثلج','neige'],
+['street,streets','street','striːt','شارع','rue'],
+['poor','poor','pɔː','فقير','pauvre'],
+['bare','bare','beə','عارٍ، حافٍ','nu'],
+['feet,foot','foot (pl. feet)','fʊt / fiːt','قدم (أقدام)','pied(s)'],
+['apron','apron','ˈeɪprən','مريلة','tablier'],
+['carried,carry','to carry','tə ˈkæri','يحمل','porter'],
+['bundle','bundle','ˈbʌndl','حزمة','paquet'],
+['match,matches','match','mætʃ','عود ثقاب','allumette'],
+['corner','corner','ˈkɔːnə','زاوية','coin'],
+['frozen,freeze','frozen','ˈfrəʊzn','متجمّد','gelé'],
+['warm','warm','wɔːm','دافئ','chaud'],
+['fingers,finger','finger','ˈfɪŋɡə','إصبع','doigt'],
+['struck,strike','to strike','tə straɪk','يشعل (عود ثقاب)','frotter, craquer'],
+['bright','bright','braɪt','ساطع','brillant'],
+['flame','flame','fleɪm','لهب','flamme'],
+['appeared,appear','to appear','tʊ əˈpɪə','يظهر','apparaître'],
+['stove','stove','stəʊv','موقد','poêle'],
+['roast','roast','rəʊst','مشويّ','rôti'],
+['goose','goose','ɡuːs','إوزّة','oie'],
+['wonderful','wonderful','ˈwʌndəfl','رائع','merveilleux'],
+['candles,candle','candle','ˈkændl','شمعة','bougie'],
+['kind','kind','kaɪnd','لطيف، طيّب','gentil'],
+['grandmother','grandmother','ˈɡrænmʌðə','جدّة','grand-mère'],
+['smiling,smile','to smile','tə smaɪl','يبتسم','sourire'],
+['cried,cry','to cry','tə kraɪ','يصرخ، يبكي','crier, pleurer'],
+['lit,light','to light','tə laɪt','يُشعل','allumer'],
+['hunger','hunger','ˈhʌŋɡə','جوع','faim']
+].forEach(([f,...e])=>add(f,e));
+
+const BOOKS=[
+{id:'usher',title:'The House of Usher',ar:'انهيار منزل أشر',by:"d'après Edgar Allan Poe (1839)",lvl:'B1',col:['#1c2b33','#f6a04d'],
+ p:["On a dark and silent autumn day, I rode alone across a sad, empty land. In the evening I saw the old house of my friend Roderick Usher. Its grey walls were cold, and its windows looked like empty eyes. A thin crack ran from the roof down to the black lake below.",
+ "Roderick met me at the door. His face was pale and his hands were shaking. \"I tell you, my friend, this house has a strange power over my mind, and I cannot escape its dark influence,\" he said. His voice was low but full of fear.",
+ "I looked at him and I truly believed his words. The air in the room felt heavy and cold. A distant echo moved through the halls, like the house itself was breathing.",
+ "That night a storm began. The wind screamed, and the walls trembled. Suddenly the great door opened, and Roderick's sister Madeline stood there, white as snow. Roderick fell to the floor. I ran out into the storm, and behind me the old house broke in two and sank into the dark water."]},
+{id:'fox',title:'The Fox and the Grapes',ar:'الثعلب والعنب',by:"d'après Ésope",lvl:'A1',col:['#5a2a6b','#f2b632'],
+ p:["One hot summer afternoon, a hungry fox walked through a quiet field. He was tired and thirsty, and his stomach was empty.",
+ "Suddenly he saw a beautiful vine on an old wall. Big purple grapes hung from it. They were round, sweet and full of juice. \"Those grapes are perfect for me!\" said the fox.",
+ "He jumped as high as he could, but he missed. He tried again and again. He ran, he jumped, and he fell. The grapes were always too high.",
+ "At last the fox gave up. He lifted his nose and walked away. \"I don't want them,\" he said. \"I am sure they are sour.\" It is easy to hate the things we cannot have."]},
+{id:'match',title:'The Little Match Girl',ar:'بائعة الكبريت الصغيرة',by:"d'après Hans Christian Andersen (1845)",lvl:'A2',col:['#173a5c','#ffd27a'],
+ p:["It was the last evening of the year. Snow was falling, and the streets were very cold. A poor little girl walked alone with bare feet. In her old apron she carried a bundle of matches. Nobody bought any from her all day.",
+ "She sat down in a corner between two houses. Her hands were frozen. \"Maybe one small match can warm my fingers,\" she thought. She struck one against the wall. A bright flame appeared, and she saw a warm iron stove in front of her.",
+ "She struck another match and saw a table with a roast goose. With the next one, a wonderful Christmas tree full of candles. Then she saw her kind grandmother, smiling in the light.",
+ "\"Grandmother, take me with you!\" she cried, and she lit all the matches at once. Her grandmother lifted her up into the sky, where there was no cold, no hunger and no fear."]}
+];
+const COVERS={
+usher:'<rect width="300" height="150" fill="#1c2b33"/><circle cx="230" cy="40" r="22" fill="#f6e7c1"/><path d="M60 120V62l45-30 45 30v58z" fill="#0d161b"/><path d="M104 34l4 86" stroke="#f6a04d" stroke-width="2"/><rect x="78" y="74" width="12" height="16" fill="#f6a04d"/><rect x="120" y="74" width="12" height="16" fill="#f6a04d" opacity=".6"/><path d="M0 118h300v32H0z" fill="#22414a"/><path d="M40 126h200" stroke="#3d6570" stroke-width="2"/>',
+fox:'<rect width="300" height="150" fill="#f2b632"/><path d="M190 0v60" stroke="#3f6b2a" stroke-width="5"/><g fill="#5a2a6b">'+[[180,62],[198,62],[189,76],[171,76],[207,76],[180,90],[198,90],[189,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/>`).join('')+'</g><path d="M60 150l20-50 30 10 20-20 6 26-20 34z" fill="#d2561f"/><path d="M110 110l26-20 2 22z" fill="#a43d12"/><circle cx="124" cy="102" r="2.5" fill="#1a1006"/>',
+match:'<rect width="300" height="150" fill="#173a5c"/>'+[[30,20],[80,50],[150,15],[220,40],[270,70],[50,100],[260,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff" opacity=".8"/>`).join('')+'<rect x="146" y="70" width="8" height="64" rx="2" fill="#e9d3a8"/><circle cx="150" cy="68" r="6" fill="#b33a2a"/><path d="M150 26c14 16 14 30 0 38-14-8-14-22 0-38z" fill="#ffd27a"/><path d="M150 42c6 8 6 14 0 18-6-4-6-10 0-18z" fill="#fff4d6"/>'
+};
+
+/* ---------- grands décors d'histoire (1000×340) ---------- */
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const SCENES={
+usher:`<defs><linearGradient id="su" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1d55"/><stop offset="1" stop-color="#6b3f86"/></linearGradient></defs>
+<rect width="1000" height="340" fill="url(#su)"/>${rep(40,i=>`<circle cx="${(i*137)%1000}" cy="${(i*71)%170}" r="${i%3?1.6:2.6}" fill="#fff" opacity=".8"/>`)}
+<circle cx="820" cy="90" r="58" fill="#fff3c4"/><circle cx="800" cy="78" r="10" fill="#f1dfa5"/><circle cx="836" cy="110" r="7" fill="#f1dfa5"/>
+<path d="M0 250 Q250 190 500 240 T1000 230 V340 H0z" fill="#3b2a5c"/>
+<g transform="translate(380 92)"><path d="M0 170V70L60 20l60 50v100z" fill="#4a3a6b"/><path d="M-12 74L60 12l72 62" stroke="#2a1c45" stroke-width="16" fill="none" stroke-linecap="round"/><rect x="88" y="-8" width="20" height="44" fill="#2a1c45"/>
+<rect x="18" y="86" width="26" height="30" rx="13" fill="#ffc857"/><rect x="76" y="86" width="26" height="30" rx="13" fill="#ffc857"/><rect x="46" y="128" width="28" height="42" rx="14" fill="#2a1c45"/><path d="M62 22l-6 30 8 22-6 30 6 26" stroke="#ffc857" stroke-width="3" fill="none"/></g>
+<path d="M0 262h1000v78H0z" fill="#25385e"/><path d="M380 268h240" stroke="#ffc857" stroke-width="4" opacity=".4"/><path d="M420 284h160" stroke="#ffc857" stroke-width="3" opacity=".3"/>
+<g fill="#1b1233"><path d="M90 262c0-60 8-110 30-150-30 30-50 80-52 150zM130 150l-40-20M120 120l30-24"/><path d="M880 262c0-50-6-90-20-120 22 20 36 60 38 120z"/></g>
+${[[200,70],[260,110],[640,60]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 0q10-10 20 0q10-10 20 0q-6 4-10 10q-10-6-20 0q-4-6-10-10z" fill="#1b1233"/>`).join('')}`,
+fox:`<rect width="1000" height="340" fill="#8fd3f4"/><circle cx="130" cy="80" r="48" fill="#ffd84d"/>${rep(10,i=>`<path d="M130 80 L${130+Math.cos(i*.628)*80} ${80+Math.sin(i*.628)*80}" stroke="#ffd84d" stroke-width="6" stroke-linecap="round"/>`)}
+<g fill="#fff">${[[330,60],[700,46]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="60" ry="22"/><ellipse cx="${x+40}" cy="${y-12}" rx="40" ry="22"/>`).join('')}</g>
+<path d="M0 230 Q200 170 420 220 T1000 200 V340 H0z" fill="#7cc95b"/><path d="M0 270 Q300 230 600 270 T1000 260 V340 H0z" fill="#5daf44"/>
+<rect x="560" y="150" width="380" height="120" fill="#d9b58a"/>${rep(12,i=>`<rect x="${560+(i%6)*64+(i>5?32:0)}" y="${150+(i>5?60:0)}" width="60" height="56" rx="6" fill="#c99f6e"/>`)}
+<path d="M600 150 C650 110 720 120 760 150 S880 120 920 150" stroke="#3f8a2c" stroke-width="8" fill="none"/>${[[640,128],[760,130],[880,128]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="26" ry="16" fill="#3f8a2c"/>`).join('')}
+<g fill="#7b3fa0">${[[700,160],[720,160],[740,160],[710,178],[730,178],[720,196],[830,160],[850,160],[840,178]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11"/>`).join('')}</g>
+<g transform="translate(300 170)"><path d="M0 110c-10-40 10-70 50-70h70c30 0 40 30 30 70z" fill="#f07b24"/><path d="M-10 90c-60-10-80 30-60 40 20 10 50-10 60-20z" fill="#f07b24"/><path d="M-62 128c10 6 26 2 30-6" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<circle cx="130" cy="20" r="36" fill="#f07b24"/><path d="M108 -8l-6-36 26 22zM150 -8l14-32 6 32z" fill="#f07b24"/><path d="M150 26l40-8-36 22z" fill="#f07b24"/><circle cx="190" cy="18" r="6" fill="#2a1a10"/><path d="M118 30q14 18 34 6" fill="#fff"/><circle cx="140" cy="10" r="5" fill="#2a1a10"/></g>
+${rep(14,i=>`<circle cx="${40+i*70}" cy="${300+(i%3)*10}" r="6" fill="${['#ff6b9a','#fff','#ffd84d'][i%3]}"/>`)}`,
+match:`<defs><linearGradient id="sm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14305a"/><stop offset="1" stop-color="#3a6fa8"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+<rect width="1000" height="340" fill="url(#sm)"/>
+${[[0,120,180],[170,90,160],[330,140,150],[640,100,170],[810,130,190]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${340-y}" fill="#1d3f6e"/><path d="M${x-10} ${y}l${w/2+10} -40 ${w/2+10} 40z" fill="#f4f8ff"/><rect x="${x+30}" y="${y+40}" width="34" height="40" rx="6" fill="#ffd27a"/><rect x="${x+w-70}" y="${y+40}" width="34" height="40" rx="6" fill="#ffd27a" opacity=".7"/>`).join('')}
+<path d="M0 290 Q500 260 1000 290 V340 H0z" fill="#f4f8ff"/>
+<circle cx="560" cy="230" r="90" fill="url(#glow)"/>
+<g transform="translate(520 190)"><path d="M10 50 L-20 120 H60 L40 50z" fill="#c8453a"/><circle cx="25" cy="34" r="22" fill="#f5c9a6"/><path d="M3 30c4-20 40-24 44 0-10-8-34-8-44 0z" fill="#6b3a1e"/><path d="M0 46h50" stroke="#2f6bb3" stroke-width="10" stroke-linecap="round"/><circle cx="18" cy="36" r="2.5" fill="#2a1a10"/><circle cx="32" cy="36" r="2.5" fill="#2a1a10"/><path d="M45 70l22-16" stroke="#e9d3a8" stroke-width="5" stroke-linecap="round"/><path d="M70 30c10 12 10 22 0 26-10-4-10-14 0-26z" fill="#ffd27a"/></g>
+${rep(60,i=>`<circle cx="${(i*163)%1000}" cy="${(i*97)%280}" r="${i%4?2.2:3.6}" fill="#fff" opacity=".9"/>`)}`
+};
+const pat=(s,c)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='${c}' opacity='.35'>${s}</g></svg>`)}")`;
+const BG={
+usher:['light-dark(#ece6f6,#1a1428)',pat("<circle cx='20' cy='20' r='2'/><circle cx='80' cy='70' r='3'/><path d='M50 100q5-5 10 0q5-5 10 0q-3 2-5 5q-5-3-10 0q-2-3-5-5z'/>",'#6b3f86')],
+fox:['light-dark(#eef8e6,#14200f)',pat("<ellipse cx='30' cy='30' rx='12' ry='7' transform='rotate(-30 30 30)'/><circle cx='86' cy='80' r='6'/><circle cx='96' cy='88' r='6'/><circle cx='84' cy='94' r='6'/>",'#5daf44')],
+match:['light-dark(#e6effa,#0f1a2b)',pat("<path d='M30 18v24M18 30h24M22 22l16 16M38 22L22 38' stroke='#3a6fa8' stroke-width='2'/><circle cx='90' cy='86' r='3'/>",'#3a6fa8')]
+};
+/* ---------- état local (dans ce navigateur) ---------- */
+const S={get(k,d){try{const v=localStorage.getItem('kal_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kal_'+k,JSON.stringify(v))}catch(e){}}};
+let words=S.get('words',{});      // lemme → {en,ipa,ar,fr,st:'l'|'k',t}
+let cache=S.get('cache',{});      // forme → entrée trouvée par Claude
+let mine=S.get('mine',[]);        // textes collés
+let time=S.get('time',{});        // date → secondes
+let fs=S.get('fs',24);let rate=S.get('rate',0.9);let voice=S.get('voice',-1);
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app'),pop=document.getElementById('pop');
+let view='library',book=null,cur=null;
+const TTS=window.Capacitor?.Plugins?.TextToSpeech||null;let enVoices=[],onRange=null;
+if(TTS){TTS.getSupportedVoices().then(r=>{enVoices=(r.voices||[]).map((v,i)=>({i,v})).filter(x=>/^en/i.test(x.v.lang||''));if(view==='read')reader()}).catch(()=>{});
+  TTS.addListener('onRangeStart',info=>{if(onRange)onRange(info)}).catch(()=>{})}
+const AppP=window.Capacitor?.Plugins?.App;
+if(AppP)AppP.addListener('backButton',()=>{if(pop.classList.contains('on'))close();else if(view!=='library')location.hash='library';else AppP.exitApp()});
+
+/* ---------- recherche d'un mot ---------- */
+function norm(w){return w.toLowerCase().replace(/[’']s$/,'')}
+function local(w){
+  const n=norm(w);if(G[n])return G[n];if(cache[n])return cache[n];
+  for(const [suf,rep] of [['ies','y'],['ied','y'],['es',''],['s',''],['ed',''],['ed','e'],['ing',''],['ing','e']])
+    if(n.endsWith(suf)){const b=n.slice(0,-suf.length)+rep;if(G[b])return G[b];if(cache[b])return cache[b]}
+  return null}
+async function ask(w){
+  const n=norm(w);const tr=async l=>{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(n)+'&langpair=en|'+l);const j=await r.json();return String(j?.responseData?.translatedText||'')};
+  const [ar,fr,dict]=await Promise.all([tr('ar'),tr('fr'),fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(n)).then(r=>r.ok?r.json():null).catch(()=>null)]);
+  let ipa='';try{ipa=(dict[0].phonetics.find(p=>p.text)||{}).text||dict[0].phonetic||''}catch(e){}
+  const pos=dict?.[0]?.meanings?.[0]?.partOfSpeech;
+  const e=[(pos==='verb'?'to ':'')+(dict?.[0]?.word||n),ipa.replace(/\//g,''),ar,fr];
+  if(!ar&&!fr)throw new Error('none');
+  cache[n]=e;S.set('cache',cache);return e}
+function bestVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const pref=[/natural/i,/neural/i,/google uk english female/i,/google us english/i,/samantha/i,/serena|daniel|karen|moira/i,/en-GB/i];for(const r of pref){const v=vs.find(v=>r.test(v.name)||r.test(v.lang));if(v)return v}return vs[0]}catch(e){return null}}
+function speak(t){
+  if(TTS){TTS.stop().catch(()=>{}).finally(()=>TTS.speak({text:t,lang:'en-GB',rate:rate*.9,...(voice>=0?{voice}:{})}).catch(()=>{}));return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=rate*.9;const v=bestVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const SPK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+function place(el){
+  const r=el.getBoundingClientRect(),W=Math.min(innerWidth*.92,300);
+  let x=Math.min(Math.max(8,r.left+r.width/2-W/2),innerWidth-W-8);
+  pop.style.left=x+'px';pop.classList.add('on');
+  const h=pop.offsetHeight;let y=r.top-h-10;if(y<70)y=r.bottom+10;if(y+h>innerHeight-8)y=Math.max(8,innerHeight-h-8);
+  pop.style.top=y+'px'}
+function fill(w,e){
+  pop.innerHTML=`<div class="hd"><div class="wd"><button class="say" aria-label="Écouter">${SPK}</button><span id="pw"></span></div><div class="ipa" id="pi"></div><div class="ar" id="pa"></div><div class="fr" id="pf"></div></div>
+  <div class="bt"><button class="b-l" data-s="l">أتعلّم<small>J'apprends</small></button><button class="b-k" data-s="k">أعرف<small>Je connais</small></button></div>`;
+  pop.querySelector('#pw').textContent=e[0];pop.querySelector('#pi').textContent=e[1]?'/'+e[1]+'/':'';
+  pop.querySelector('#pa').textContent=e[2];pop.querySelector('#pf').textContent=e[3];
+  const k=e[0];if(words[k])pop.querySelector(`[data-s="${words[k].st}"]`).style.outline='3px solid var(--ink)';
+  pop.querySelector('.say').onclick=()=>speak(k.replace(/^to /,'').replace(/ \(.*\)/,''));
+  pop.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{words[k]={en:k,ipa:e[1],ar:e[2],fr:e[3],st:b.dataset.s,t:Date.now()};S.set('words',words);close();paint();stats()})}
+async function open(el){
+  document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');cur=el;
+  const w=el.textContent,e=local(w);
+  if(e){fill(w,e);place(el);speak(e[0].replace(/^to /,'').replace(/ \(.*\)/,''));return}
+  pop.innerHTML=`<div class="hd"><div class="wd"><span id="pw"></span></div><div class="ipa" id="pm"><span class="load"></span> Traduction…</div></div>`;
+  pop.querySelector('#pw').textContent=w;place(el);speak(w);
+  if(!navigator.onLine){const m=pop.querySelector('#pm');m.textContent='Ce mot n\'est pas dans le dictionnaire hors ligne. Connecte-toi à internet pour le traduire.';return}
+  try{const ne=await ask(w);if(cur===el){fill(w,ne);place(el)}}
+  catch(err){const m=pop.querySelector('#pm');if(m)m.textContent='Traduction impossible pour ce mot (vérifie ta connexion).'}}
+function close(){pop.classList.remove('on');document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));cur=null}
+
+/* ---------- vues ---------- */
+function stats(){
+  const s=time[today()]||0,m=Math.floor(s/60);document.getElementById('mins').textContent=m;
+  document.getElementById('ringV').setAttribute('stroke-dashoffset',100.5*(1-Math.min(1,s/600)));
+  document.getElementById('nw').textContent='+'+Object.values(words).filter(x=>x.st==='l').length}
+function library(){
+  const all=[...BOOKS,...mine];
+  app.innerHTML=`<h1>Lis 10 minutes par jour</h1><p class="sub">Touche n'importe quel mot pour voir sa traduction en arabe et en français, l'écouter et l'ajouter à tes mots.</p>
+  <div class="lib">${all.map((b,i)=>`<button class="card" data-i="${i}"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${COVERS[b.id]||`<rect width="300" height="150" fill="#0e3b43"/><text x="20" y="90" font-size="48" font-family="Andika" fill="#f6a04d">Aa</text>`}</svg>
+  <div class="in"><h3>${esc(b.title)}</h3>${b.ar?`<div class="ar" style="font-size:17px">${esc(b.ar)}</div>`:''}<div style="margin-top:6px"><span class="tag">${esc(b.lvl||'Mon texte')}</span><span style="color:var(--mute);font-size:14px">${esc(b.by||'')}</span></div></div></button>`).join('')}</div>
+  <div class="paste"><h2>Lire ton propre texte</h2><p class="sub" style="margin-bottom:10px">Colle un article, un e-mail ou une page de livre en anglais.</p>
+  <textarea id="ta" placeholder="Paste your English text here…"></textarea><div class="row"><button class="pri" id="go">Lire ce texte</button><span style="color:var(--mute);font-size:14px">Les mots hors dictionnaire sont traduits en ligne.</span></div></div>`;
+  app.querySelectorAll('.card').forEach(c=>c.onclick=()=>{book=all[+c.dataset.i];location.hash='read'});
+  app.querySelector('#go').onclick=()=>{const t=app.querySelector('#ta').value.trim();if(!t)return;
+    const b={id:'m'+Date.now(),title:t.split(/\s+/).slice(0,5).join(' ')+'…',p:t.split(/\n\s*\n|\n/).filter(Boolean),lvl:'Mon texte'};
+    mine.unshift(b);mine=mine.slice(0,10);S.set('mine',mine);book=b;location.hash='read'}}
+let toks=[];
+const PLAY='<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',PAUSE='<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
+function reader(){
+  if(!book){book=BOOKS[0]}
+  toks=[];
+  const html=book.p.map((p,pi)=>'<p>'+p.split(/([A-Za-z]+(?:[’'][A-Za-z]+)?)/).map((s,i)=>{
+    if(i%2===0)return esc(s);const id=toks.length;toks.push({pi,w:s});return `<span class="w" data-t="${id}">${esc(s)}</span>`}).join('')+'</p>').join('');
+  const bg=BG[book.id];document.body.classList.toggle('story',!!bg);
+  if(bg){document.body.style.setProperty('--sbg',bg[0]);document.body.style.setProperty('--pat',bg[1])}
+  const scene=SCENES[book.id]||`<rect width="1000" height="340" fill="#0e3b43"/>${rep(8,i=>`<rect x="${60+i*115}" y="${120+(i%3)*20}" width="70" height="${220-(i%3)*20}" rx="6" fill="${['#f6a04d','#1fa866','#f2b632','#8fd3f4'][i%4]}"/>`)}<rect y="300" width="1000" height="40" fill="#08262c"/>`;
+  app.innerHTML=`<div class="tools"><button class="sec" id="back">← Livres</button><span class="sp">${book.lvl?esc(book.lvl)+' · ':''}${book.p.join(' ').split(/\s+/).length} mots</span></div>
+  <div class="stage"><svg viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene}</svg><h1>${esc(book.title)}</h1>${book.ar?`<div class="ar">${esc(book.ar)}</div>`:''}</div>
+  <article class="page">
+  <div class="player"><button class="play" id="play" aria-label="Écouter l'histoire">${PLAY}</button>
+   <div class="tempo"><span title="Lent" aria-hidden="true">🐢</span><input type="range" id="rt" min="0.6" max="1.4" step="0.05" value="${rate}" aria-label="Vitesse de lecture"><span aria-hidden="true">🐇</span><b id="rv">×${rate.toFixed(2)}</b></div>
+   ${enVoices.length?`<select id="vc" aria-label="Voix"><option value="-1">Voix par défaut</option>${enVoices.map((x,k)=>`<option value="${x.i}" ${voice===x.i?'selected':''}>Voix ${k+1} · ${esc((x.v.lang||'').replace('_','-'))}${/network/i.test(x.v.name||'')?' (en ligne)':''}</option>`).join('')}</select>`:''}
+   <div style="display:flex;gap:6px"><button class="sec" id="sm" aria-label="Texte plus petit">A−</button><button class="sec" id="bg" aria-label="Texte plus grand">A+</button></div></div>
+  <p class="hint">${esc(book.by||'')}${book.by?' · ':''}Touche un mot pour le traduire. En gras : à découvrir · en orange : tu l'apprends.</p>
+  <div class="text" id="tx" style="--fs:${fs}px">${html}</div></article>`;
+  paint();
+  const tx=app.querySelector('#tx');
+  app.querySelector('#back').onclick=()=>location.hash='library';
+  app.querySelector('#sm').onclick=()=>{fs=Math.max(18,fs-2);S.set('fs',fs);tx.style.setProperty('--fs',fs+'px')};
+  app.querySelector('#bg').onclick=()=>{fs=Math.min(36,fs+2);S.set('fs',fs);tx.style.setProperty('--fs',fs+'px')};
+  app.querySelector('#rt').oninput=e=>{rate=+e.target.value;S.set('rate',rate);app.querySelector('#rv').textContent='×'+rate.toFixed(2);
+    if(playing){clearTimeout(rto);rto=setTimeout(()=>{const pi=curP;stopRead();startRead(pi)},350)}};
+  const vc=app.querySelector('#vc');if(vc)vc.onchange=()=>{voice=+vc.value;S.set('voice',voice);if(playing){const pi=curP;stopRead();startRead(pi)}else speak("Hello! Let's read a story.")};
+  tx.onclick=e=>{const s=e.target.closest('.w');if(s){e.stopPropagation();open(s)}};
+  app.querySelector('#play').onclick=()=>playing?stopRead():startRead(0)}
+function paint(){
+  document.querySelectorAll('.w').forEach(s=>{const e=local(s.textContent);s.classList.remove('g','l','k');
+    if(!e)return;const st=words[e[0]]?.st;if(st==='l')s.classList.add('l');else if(st==='k')s.classList.add('k');else s.classList.add('g')})}
+let playing=false,curP=0,run=0,rto=0;
+function mark(pi,k){document.querySelectorAll('#tx p').forEach((p,i)=>p.classList.toggle('now',i===pi));document.querySelectorAll('.w.rd').forEach(x=>x.classList.remove('rd'));
+  if(k!=null){const s=document.querySelectorAll('#tx p')[pi]?.querySelectorAll('.w')[k];if(s)s.classList.add('rd')}}
+function setBtn(){const b=app.querySelector('#play');if(b){b.innerHTML=playing?PAUSE:PLAY;b.setAttribute('aria-label',playing?'Arrêter':"Écouter l'histoire")}}
+function stopRead(){playing=false;run++;onRange=null;try{TTS?TTS.stop().catch(()=>{}):speechSynthesis.cancel()}catch(e){}mark(-1);setBtn()}
+function startRead(from){
+  close();playing=true;const my=++run;curP=from;setBtn();
+  if(TTS){
+    const next=async pi=>{if(my!==run)return;if(pi>=book.p.length){playing=false;mark(-1);setBtn();return}
+      curP=pi;const text=book.p[pi],spans=[...document.querySelectorAll('#tx p')[pi].querySelectorAll('.w')];
+      let pos=0;const starts=spans.map(s=>{const i=text.indexOf(s.textContent,pos);pos=i+s.textContent.length;return i});
+      mark(pi,0);document.querySelectorAll('#tx p')[pi].scrollIntoView({block:'center',behavior:'smooth'});
+      onRange=({start})=>{if(my!==run)return;let k=0;for(let j=0;j<starts.length;j++)if(starts[j]<=start)k=j;mark(pi,k)};
+      try{await TTS.speak({text,lang:'en-GB',rate:rate*.9,...(voice>=0?{voice}:{})})}catch(e){}
+      next(pi+1)};
+    TTS.stop().catch(()=>{}).finally(()=>next(from));return}
+  const next=pi=>{if(my!==run)return;if(pi>=book.p.length){playing=false;mark(-1);setBtn();return}
+    curP=pi;const text=book.p[pi],spans=[...document.querySelectorAll('#tx p')[pi].querySelectorAll('.w')];
+    let pos=0;const starts=spans.map(s=>{const i=text.indexOf(s.textContent,pos);pos=i+s.textContent.length;return i});
+    mark(pi,0);document.querySelectorAll('#tx p')[pi].scrollIntoView({block:'center',behavior:'smooth'});
+    const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate*.9;const v=bestVoice();if(v)u.voice=v;
+    u.onboundary=ev=>{if(my!==run)return;let k=0;for(let j=0;j<starts.length;j++)if(starts[j]<=ev.charIndex)k=j;mark(pi,k)};
+    u.onend=()=>next(pi+1);speechSynthesis.speak(u)};
+  try{speechSynthesis.cancel();next(from)}catch(e){playing=false;setBtn()}}
+let mode='l',fi=0,flip=false;
+function vocab(){
+  const list=Object.values(words).filter(w=>w.st===mode).sort((a,b)=>b.t-a.t);
+  const learn=Object.values(words).filter(w=>w.st==='l');
+  app.innerHTML=`<h1>Mes mots</h1><p class="sub">${learn.length} en cours · ${Object.keys(words).length-learn.length} connus</p>
+  <div class="seg"><button class="sec ${mode==='l'?'on':''}" data-m="l">J'apprends · أتعلّم</button><button class="sec ${mode==='k'?'on':''}" data-m="k">Je connais · أعرف</button><button class="sec ${mode==='r'?'on':''}" data-m="r">Réviser (cartes)</button></div><div id="vz"></div>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;fi=0;flip=false;vocab()});
+  const vz=app.querySelector('#vz');
+  if(mode==='r'){
+    if(!learn.length){vz.innerHTML='<div class="empty">Ajoute des mots avec « J\'apprends » pendant ta lecture, puis reviens les réviser ici.</div>';return}
+    const w=learn[fi%learn.length];
+    vz.innerHTML=`<div class="flash" id="fc"><div><div class="big" id="fw"></div><div class="ipa" id="fp"></div>${flip?'<div class="ar" style="text-align:center" id="far"></div><div class="fr" id="ffr"></div>':'<div class="fr">Touche pour voir la traduction</div>'}</div></div>
+    <div class="row"><button class="sec" id="say">${SPK} Écouter</button><button class="b-k" id="ok">Je savais ✓</button><button class="b-l" id="nx">Encore → suivant</button><span style="color:var(--mute);font-size:14px">${fi%learn.length+1} / ${learn.length}</span></div>`;
+    vz.querySelector('#fw').textContent=w.en;vz.querySelector('#fp').textContent=w.ipa?'/'+w.ipa+'/':'';
+    if(flip){vz.querySelector('#far').textContent=w.ar;vz.querySelector('#ffr').textContent=w.fr}
+    vz.querySelector('#fc').onclick=()=>{flip=!flip;vocab()};
+    vz.querySelector('#say').onclick=()=>speak(w.en.replace(/^to /,'').replace(/ \(.*\)/,''));
+    vz.querySelector('#ok').onclick=()=>{words[w.en].st='k';S.set('words',words);flip=false;stats();vocab()};
+    vz.querySelector('#nx').onclick=()=>{fi++;flip=false;vocab()};return}
+  if(!list.length){vz.innerHTML='<div class="empty">Aucun mot ici pour l\'instant. Ouvre un livre et touche un mot.</div>';return}
+  vz.innerHTML='<div class="list">'+list.map(w=>`<div class="it"><div><div class="en">${esc(w.en)}</div><div class="ipa" style="margin:0">${w.ipa?'/'+esc(w.ipa)+'/':''}</div></div><div class="fr">${esc(w.fr)}</div><div class="ar">${esc(w.ar)}</div><button class="x" data-d="${esc(w.en)}" aria-label="Retirer">✕</button></div>`).join('')+'</div>'+
+  '<div class="row"><button class="sec" id="cp">Copier la liste</button><span id="cpm" style="color:var(--mute);font-size:14px"></span></div>';
+  vz.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{delete words[b.dataset.d];S.set('words',words);stats();vocab()});
+  vz.querySelector('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(list.map(w=>`${w.en}\t${w.fr}\t${w.ar}`).join('\n'));vz.querySelector('#cpm').textContent='Copié.'}catch(e){vz.querySelector('#cpm').textContent='Copie refusée par le navigateur.'}}}
+function route(){
+  close();if(playing)stopRead();document.body.classList.remove('story');
+  const h=location.hash.slice(1);view=['read','words'].includes(h)?h:'library';
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view||(view==='read'&&a.dataset.v==='library')));
+  (view==='read'?reader:view==='words'?vocab:library)();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{if(pop.classList.contains('on')&&!pop.contains(e.target)&&!e.target.closest('.w'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('scroll',()=>{if(cur)place(cur)},{passive:true});
+try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+let tick=0;setInterval(()=>{if(view==='read'&&!document.hidden){const d=today();time[d]=(time[d]||0)+1;if(++tick%5===0){S.set('time',time);stats()}}},1000);
+try{speechSynthesis.getVoices()}catch(e){}
+stats();route();
+}
+</script>
+</body>
+</html>

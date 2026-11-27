@@ -1,0 +1,7 @@
+{
+  "appId": "tn.takeyourtime.kalima",
+  "appName": "Kalima",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0e3b43" },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
