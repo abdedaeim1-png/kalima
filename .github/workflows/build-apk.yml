@@ -2,6 +2,9 @@ name: Construire l'APK Android
 
 on:
   push:
+    paths-ignore:
+      - 'darb/**'
+      - '.github/workflows/build-darb.yml'
   workflow_dispatch:
 
 jobs:

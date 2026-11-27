@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b2d7c">
+<title>نجم الضرب</title>
+<style>
+/* VOICE: joyeux, encourageant, jamais punitif — un coach de calcul pour 8–10 ans
+   IDEA: un tableau de jeu étoilé où chaque table a sa couleur
+   PICTURE: grille des 10 tables colorées + mascotte étoile; tableaux de points pour voir la multiplication
+   COLOUR and TYPE: indigo nuit, jaune étoile, corail, vert réussite; Baloo Bhaijaan 2 (arabe arrondi)
+   LAYOUT: barre du haut, contenu en une colonne, onglets en bas façon appli */
+@font-face{font-family:B;font-weight:400;src:url(fonts/baloo-bhaijaan-2-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:B;font-weight:400;src:url(fonts/baloo-bhaijaan-2-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-024F,U+2000-22FF}
+@font-face{font-family:B;font-weight:600;src:url(fonts/baloo-bhaijaan-2-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:B;font-weight:600;src:url(fonts/baloo-bhaijaan-2-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-024F,U+2000-22FF}
+@font-face{font-family:B;font-weight:800;src:url(fonts/baloo-bhaijaan-2-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:B;font-weight:800;src:url(fonts/baloo-bhaijaan-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-024F,U+2000-22FF}
+:root{--bg:#f3f4ff;--card:#ffffff;--ink:#1d1f55;--mute:#626493;--line:#dfe1f5;--indigo:#2b2d7c;--star:#ffc93c;--coral:#ff6b4a;--go:#22b07d;--soft:#e8e9fb}
+@media(prefers-color-scheme:dark){:root{--bg:#121331;--card:#1d1f4a;--ink:#eef0ff;--mute:#a7a9d6;--line:#2e3170;--soft:#272a63}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 B,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:0 18px;color:inherit}
+button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+.top{background:var(--indigo);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.top h1{font-size:24px;margin:0;font-weight:800;margin-inline-end:auto;display:flex;align-items:center;gap:8px}
+.pill{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-weight:600;display:flex;gap:6px;align-items:center;min-height:36px}
+.ic{background:rgba(255,255,255,.14);min-height:40px;width:40px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff}
+main{max-width:720px;margin:0 auto;padding:18px 16px}
+h2{font-size:26px;line-height:1.2;margin:4px 0 6px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 16px}
+.hero{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:24px;padding:14px 16px;margin-bottom:18px;border:1px solid var(--line)}
+.hero svg{flex:none;width:84px;height:84px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px}
+.tile{position:relative;border-radius:22px;min-height:118px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.14)}
+.tile b{font-size:44px;line-height:1;font-weight:800}
+.tile span{font-size:15px;opacity:.95}
+.tile .st{font-size:15px;letter-spacing:2px;color:#fff}
+.tile:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.14)}
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px;min-height:56px;font-size:24px;font-weight:600;text-align:start;width:100%}
+.row.on{border:3px solid var(--c)}
+.row .r{color:var(--c);font-weight:800;font-size:28px}
+.tip{background:var(--soft);border-radius:18px;padding:12px 16px;margin:0 0 14px;display:flex;gap:10px;align-items:flex-start}
+.dots{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 14px;text-align:center}
+.dots .arr{display:inline-grid;gap:5px;direction:ltr;margin:8px 0}
+.dots .arr i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pri{background:var(--go);color:#fff;font-weight:700}
+.sec{background:var(--soft);font-weight:600}
+.big{width:100%;min-height:58px;font-size:21px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{min-height:48px;min-width:52px;padding:0 12px;background:var(--soft);font-weight:700;font-size:20px;border:3px solid transparent}
+.chip.on{background:var(--c,var(--indigo));color:#fff}
+.seg{display:flex;gap:8px;margin:6px 0 18px}.seg button{flex:1;background:var(--soft);font-weight:600}.seg button.on{background:var(--indigo);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px}
+.q{text-align:center}
+.eq{font-size:clamp(48px,15vw,72px);font-weight:800;line-height:1.1;margin:6px 0}
+.eq .ans{display:inline-block;min-width:1.6em;border-bottom:5px solid var(--star);color:var(--coral)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opts button{min-height:76px;font-size:34px;font-weight:800;background:var(--soft);border:3px solid transparent}
+.opts button.ok,.key.ok{background:#c9f3df;border-color:var(--go);color:#0a3d27}
+.opts button.no{background:#ffd9d0;border-color:var(--coral);color:#5a1406}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;margin-top:14px}
+.pad button{min-height:62px;font-size:30px;font-weight:800;background:var(--soft)}
+.pad .okk{background:var(--go);color:#fff}
+.fb{min-height:34px;font-size:21px;font-weight:700;margin-top:8px}
+.fb.good{color:var(--go)}.fb.bad{color:var(--coral)}
+.prog{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:4px 0 12px}.prog i{display:block;height:100%;background:var(--star);border-radius:99px;transition:width .3s}
+.timer{font-size:22px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.stars{font-size:52px;color:var(--star);letter-spacing:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.stat b{font-size:30px;display:block;line-height:1.1}
+.stat span{color:var(--mute);font-size:15px}
+.mtx{display:grid;grid-template-columns:auto repeat(10,1fr);gap:3px;direction:ltr;font-size:13px;text-align:center}
+.mtx .h{font-weight:800;color:var(--mute);display:grid;place-items:center}
+.mtx i{aspect-ratio:1;border-radius:5px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:11px;color:#0006}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute);margin:10px 0}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px}
+.tm{display:grid;gap:8px}
+.tm div{display:flex;align-items:center;gap:10px}
+.tm .t{width:56px;font-weight:800;text-align:center;border-radius:12px;color:#fff;padding:2px 0}
+.tm .b{flex:1;height:14px;background:var(--soft);border-radius:99px;overflow:hidden}.tm .b i{display:block;height:100%;border-radius:99px}
+.tm .p{width:48px;text-align:end;font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600;padding:6px 0;border-radius:14px}
+nav a svg{width:26px;height:26px}
+nav a.on{color:var(--indigo);background:var(--soft)}
+@media(prefers-color-scheme:dark){nav a.on{color:#fff}}
+.toast{position:fixed;left:50%;top:calc(80px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--star);color:#3b2a00;padding:10px 20px;border-radius:99px;font-weight:800;opacity:0;transition:.3s;z-index:20;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.pop,.shake{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5.4 11 12.1 1.8-8.8 8.5 2.1 12L20 29.6 9.2 35.3l2.1-12-8.8-8.5 12.1-1.8z" fill="#ffc93c"/><path d="M15 15l10 10M25 15L15 25" stroke="#2b2d7c" stroke-width="3.2" stroke-linecap="round"/></svg>نجم الضرب</h1>
+  <div class="pill" title="مجموع النجوم"><span style="color:#ffc93c">★</span><b id="sc" class="n">0</b></div>
+  <button class="ic" id="snd" aria-label="الصوت"></button>
+</header>
+<main id="app"><p>جارٍ التحميل…</p></main>
+<div class="toast" id="toast" role="status"></div>
+<nav>
+  <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1.5 5.5-1.5 8 .5v14c-2.5-2-5-2-8-.5zM20 5c-3-1.5-5.5-1.5-8 .5v14c2.5-2 5-2 8-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>تعلّم</a>
+  <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9l2 2 4-4M8 16h8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>تمرّن</a>
+  <a href="#race" data-v="race"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13V9M10 2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>تحدٍّ</a>
+  <a href="#prog" data-v="prog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>تقدّمي</a>
+</nav>
+<script>window.onerror=function(m,s,l){var d=document.getElementById('app');if(d)d.insertAdjacentHTML('afterbegin','<div style="background:#fee;color:#900;padding:12px;border-radius:12px;direction:ltr;font:14px sans-serif">Erreur : '+String(m).replace(/</g,'&lt;')+' (ligne '+l+')</div>')};</script>
+<script>
+{
+const COL=['#ff6b4a','#ff9f1c','#e0b100','#22b07d','#16a3b8','#3d7bff','#6c5ce7','#c044c9','#ef476f','#2b2d7c'];
+const TIPS=['','أي عدد ضرب 1 يبقى كما هو: 1 × 8 = 8.','الضرب في 2 يعني مضاعفة العدد: 2 × 7 = 7 + 7 = 14.','اجمع العدد ثلاث مرّات: 3 × 4 = 4 + 4 + 4 = 12.','ضاعِف العدد مرّتين: 4 × 6 ← 12 ← 24.','نتائج جدول 5 تنتهي دائمًا بـ 0 أو 5.','6 × العدد = (5 × العدد) + العدد: 6 × 7 = 35 + 7 = 42.','احفظ الصعبة: 7 × 7 = 49 و 7 × 8 = 56.','ضاعِف ثلاث مرّات: 8 × 3 ← 6 ← 12 ← 24.','مجموع رقمَي النتيجة يساوي 9: 9 × 4 = 36 و 3 + 6 = 9.','أضف صفرًا إلى يمين العدد: 10 × 7 = 70.'];
+const PRAISE=['أحسنت!','ممتاز!','رائع!','بطل!','صحيح!','برافو!'];
+const ONES=['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة'],TENS=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+function words(n){if(n<=10)return ONES[n];if(n===11)return 'أحد عشر';if(n===12)return 'اثنا عشر';if(n<20)return ONES[n-10]+' عشر';if(n===100)return 'مئة';const t=Math.floor(n/10),u=n%10;return u?ONES[u]+' و'+TENS[t]:TENS[t]}
+const say=(a,b)=>`${words(a)} ضرب ${words(b)} يساوي ${words(a*b)}`;
+/* ---- stockage local ---- */
+const S={get(k,d){try{const v=localStorage.getItem('nd_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('nd_'+k,JSON.stringify(v))}catch(e){}}};
+let M=S.get('m',{});        // "a×b" → {c:bonnes,w:fautes,m:0..3}
+let st=S.get('st',{stars:0,ans:0,ok:0,best:0,days:{}});
+let sound=S.get('snd',true);
+const save=()=>{S.set('m',M);S.set('st',st)};
+const today=()=>new Date().toISOString().slice(0,10);
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---- voix (Android natif, sinon navigateur) ---- */
+const P=f=>{try{return Promise.resolve(f())}catch(e){return Promise.reject(e)}};
+const TTS=window.Capacitor?.Plugins?.TextToSpeech||null;
+function speak(t,rate){if(!sound)return P(()=>{});
+  if(TTS)return P(()=>TTS.stop()).catch(()=>{}).then(()=>P(()=>TTS.speak({text:t,lang:'ar-SA',rate:rate||.9}))).catch(()=>{});
+  return new Promise(r=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=rate||.9;const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;u.onend=r;u.onerror=r;speechSynthesis.speak(u)}catch(e){r()}})}
+function hush(){try{TTS?P(()=>TTS.stop()).catch(()=>{}):speechSynthesis.cancel()}catch(e){}}
+/* ---- petits sons ---- */
+let AC=null;function beep(ok){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[523,784]:[220,180]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.25,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.18);o.connect(g).connect(AC.destination);o.start(t+i*.11);o.stop(t+i*.11+.2)})}catch(e){}}
+const SPK=on=>`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${on?'<path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`;
+const sndBtn=document.getElementById('snd');
+function paintSnd(){sndBtn.innerHTML=SPK(sound);sndBtn.setAttribute('aria-label',sound?'إيقاف الصوت':'تشغيل الصوت')}
+sndBtn.onclick=()=>{sound=!sound;S.set('snd',sound);paintSnd();if(!sound)hush()};
+let tt=0;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+/* ---- maîtrise ---- */
+const key=(a,b)=>a+'x'+b;
+function record(a,b,ok){const k=key(a,b),r=M[k]||{c:0,w:0,m:0};if(ok){r.c++;r.m=Math.min(3,r.m+1)}else{r.w++;r.m=0}M[k]=r;
+  st.ans++;if(ok){st.ok++;st.stars++}st.days[today()]=(st.days[today()]||0)+1;save();head()}
+const mastery=t=>{let s=0;for(let b=1;b<=10;b++)s+=(M[key(t,b)]?.m||0);return s/30};
+const weak=()=>Object.entries(M).filter(([k,r])=>r.w>0&&r.m<2).map(([k])=>k.split('x').map(Number));
+function streak(){let n=0;const d=new Date();if(!st.days[today()])d.setDate(d.getDate()-1);while(st.days[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}return n}
+function head(){document.getElementById('sc').textContent=st.stars}
+const starsOf=t=>{const m=mastery(t);return m>=.95?3:m>=.6?2:m>=.25?1:0};
+const eqH=(a,b,r)=>`<span class="n">${a} × ${b} = ${r}</span>`;
+/* ---- vue : apprendre ---- */
+let tbl=0,sel=0;
+function learn(){
+  if(!tbl){
+    app.innerHTML=`<div class="hero"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 4l11 22.5 24.8 3.6-18 17.5 4.3 24.7L42 60.6 19.9 72.3l4.3-24.7-18-17.5L31 26.5z" fill="#ffc93c"/><circle cx="34" cy="38" r="4" fill="#2b2d7c"/><circle cx="50" cy="38" r="4" fill="#2b2d7c"/><path d="M33 48q9 8 18 0" stroke="#2b2d7c" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+    <div><h2>مرحبًا يا بطل!</h2><p class="sub" style="margin:0">اختر جدولًا لتتعلّمه، ثمّ تمرّن واجمع النجوم.</p></div></div>
+    <div class="grid">${COL.map((c,i)=>{const t=i+1,s=starsOf(t);return `<button class="tile" data-t="${t}" style="background:${c}"><span>جدول</span><b class="n">×${t}</b><span class="st" aria-label="${s} نجوم">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`}).join('')}</div>`;
+    app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{tbl=+b.dataset.t;sel=0;learn();scrollTo(0,0)});return}
+  const t=tbl,c=COL[t-1];
+  app.innerHTML=`<div class="bar"><button class="sec" id="bk">→ كلّ الجداول</button></div>
+  <h2 style="color:${c}">جدول الضرب في <span class="n">${t}</span></h2>
+  <div class="tip"><span aria-hidden="true">💡</span><span>${TIPS[t]}</span></div>
+  <div class="bar"><button class="pri" id="all">${SPK(true)} استمع للجدول كلّه</button><button class="sec" id="pr">تمرّن على جدول <span class="n">${t}</span></button></div>
+  <div class="dots" id="dz" style="--c:${c}"></div>
+  <div class="rows" style="--c:${c}">${Array.from({length:10},(_,i)=>{const b=i+1;return `<button class="row" data-b="${b}"><span class="n">${t} × ${b} =</span><span class="r n">${t*b}</span></button>`}).join('')}</div>`;
+  const dz=app.querySelector('#dz');
+  const show=b=>{sel=b;app.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',+r.dataset.b===b));
+    dz.innerHTML=`<div style="font-size:30px;font-weight:800">${eqH(t,b,t*b)}</div><div class="arr" style="grid-template-columns:repeat(${b},16px)">${'<i></i>'.repeat(t*b)}</div><div class="sub" style="margin:0">${words(t)} صفوف، في كلّ صفّ ${words(b)}</div>`};
+  show(sel||1);
+  app.querySelector('#bk').onclick=()=>{tbl=0;hush();learn()};
+  app.querySelectorAll('.row').forEach(r=>r.onclick=()=>{const b=+r.dataset.b;show(b);speak(say(t,b))});
+  let playing=0;
+  app.querySelector('#all').onclick=async()=>{const my=++playing;for(let b=1;b<=10;b++){if(my!==playing||view!=='learn'||tbl!==t)return;show(b);app.querySelector(`.row[data-b="${b}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'});await speak(say(t,b),.85);if(!sound||!TTS&&!window.speechSynthesis)await new Promise(r=>setTimeout(r,1200))}};
+  app.querySelector('#pr').onclick=()=>{qcfg.tables=[t];S.set('qcfg',qcfg);Q={qs:makeQs([t],10),i:0,ok:0,miss:[],mode:qcfg.mode};location.hash='quiz'}}
+/* ---- vue : quiz ---- */
+let qcfg=S.get('qcfg',{tables:[2,3,4,5],mode:'c'}),Q=null;
+function makeQs(tables,n,pool){const all=[];if(pool&&pool.length)all.push(...pool);else for(const a of tables)for(let b=1;b<=10;b++)all.push([a,b]);
+  const w=all.map(f=>({f,w:1+(3-(M[key(f[0],f[1])]?.m||0))}));const out=[];
+  while(out.length<n){let r=Math.random()*w.reduce((s,x)=>s+x.w,0);for(const x of w){r-=x.w;if(r<=0){const last=out[out.length-1];if(!last||last[0]!==x.f[0]||last[1]!==x.f[1]||all.length<2)out.push(x.f);break}}}return out}
+function opts(a,b){const r=a*b,s=new Set([r]);const c=[r+a,r-a,r+b,r-b,(a+1)*b,a*(b+1),r+1,r-1,r+10,r-10].filter(x=>x>0&&x!==r);shuf(c);for(const x of c){if(s.size>=4)break;s.add(x)}while(s.size<4)s.add(r+s.size*2);return shuf([...s])}
+function quiz(){
+  if(!Q){
+    app.innerHTML=`<h2>تمرّن</h2><p class="sub">اختر الجداول ونوع الأسئلة، ثمّ ابدأ. <span class="n">10</span> أسئلة في كلّ جولة.</p>
+    <div class="card"><b>الجداول</b><div class="chips">${COL.map((c,i)=>`<button class="chip ${qcfg.tables.includes(i+1)?'on':''}" style="--c:${c}" data-t="${i+1}"><span class="n">${i+1}</span></button>`).join('')}<button class="chip" id="alls">الكلّ</button></div>
+    <b>نوع الأسئلة</b><div class="seg"><button data-m="c" class="${qcfg.mode==='c'?'on':''}">اختيار من متعدّد</button><button data-m="k" class="${qcfg.mode==='k'?'on':''}">أكتب الجواب</button></div>
+    <button class="pri big" id="go">ابدأ ▶</button>${weak().length?`<button class="sec big" id="wk" style="margin-top:10px">راجع أخطائي (<span class="n">${weak().length}</span>)</button>`:''}</div>`;
+    app.querySelectorAll('.chip[data-t]').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;qcfg.tables=qcfg.tables.includes(t)?qcfg.tables.filter(x=>x!==t):[...qcfg.tables,t].sort((a,b)=>a-b);if(!qcfg.tables.length)qcfg.tables=[t];S.set('qcfg',qcfg);quiz()});
+    app.querySelector('#alls').onclick=()=>{qcfg.tables=[1,2,3,4,5,6,7,8,9,10];S.set('qcfg',qcfg);quiz()};
+    app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{qcfg.mode=b.dataset.m;S.set('qcfg',qcfg);quiz()});
+    app.querySelector('#go').onclick=()=>{Q={qs:makeQs(qcfg.tables,10),i:0,ok:0,miss:[],mode:qcfg.mode};quiz()};
+    const wk=app.querySelector('#wk');if(wk)wk.onclick=()=>{const p=weak();Q={qs:makeQs([],Math.min(10,Math.max(5,p.length)),p),i:0,ok:0,miss:[],mode:qcfg.mode};quiz()};return}
+  if(Q.i>=Q.qs.length){
+    const n=Q.qs.length,s=Q.ok,k=s===n?3:s>=8?2:s>=5?1:0;
+    app.innerHTML=`<div class="card q pop"><div class="stars" aria-label="${k} نجوم من 3">${'★'.repeat(k)}${'☆'.repeat(3-k)}</div><h2><span class="n">${s} / ${n}</span></h2><p class="sub">${k===3?'نتيجة كاملة، أنت بطل!':k===2?'عمل رائع، استمرّ!':'لا بأس، التمرين يصنع الأبطال!'}</p>
+    ${Q.miss.length?`<div class="tip" style="text-align:start;display:block"><b>راجع هذه:</b><br>${Q.miss.map(([a,b])=>eqH(a,b,a*b)).join('<br>')}</div>`:''}
+    <button class="pri big" id="ag">جولة جديدة</button><button class="sec big" id="st" style="margin-top:10px">تغيير الجداول</button></div>`;
+    if(k===3)speak('نتيجة كاملة، أنت بطل!');
+    app.querySelector('#ag').onclick=()=>{Q={qs:makeQs(qcfg.tables,10),i:0,ok:0,miss:[],mode:qcfg.mode};quiz()};
+    app.querySelector('#st').onclick=()=>{Q=null;quiz()};return}
+  const [a,b]=Q.qs[Q.i],r=a*b;let done=false,typed='';
+  app.innerHTML=`<div class="timer"><span>سؤال <span class="n">${Q.i+1} / ${Q.qs.length}</span></span><span style="color:var(--go)">✓ <span class="n">${Q.ok}</span></span></div>
+  <div class="prog"><i style="width:${Q.i*10}%"></i></div>
+  <div class="card q"><p class="sub" style="margin:0">كم يساوي؟</p><div class="eq" id="eq"><span class="n">${a} × ${b} = <span class="ans" id="an">?</span></span></div><div class="fb" id="fb"></div>
+  ${Q.mode==='c'?`<div class="opts">${opts(a,b).map(o=>`<button data-o="${o}"><span class="n">${o}</span></button>`).join('')}</div>`:`<div class="pad">${[7,8,9,4,5,6,1,2,3].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button data-d="del" aria-label="مسح">⌫</button><button data-d="0">0</button><button class="okk" data-d="ok" aria-label="تأكيد">✓</button></div>`}
+  <button class="pri big" id="nx" style="margin-top:12px;display:none">التالي ←</button></div>`;
+  const an=app.querySelector('#an'),fb=app.querySelector('#fb'),nx=app.querySelector('#nx');
+  const finish=v=>{if(done)return;done=true;const ok=v===r;record(a,b,ok);an.textContent=r;
+    if(ok){Q.ok++;fb.className='fb good';fb.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];app.querySelector('#eq').classList.add('pop');beep(true)}
+    else{Q.miss.push([a,b]);fb.className='fb bad';fb.innerHTML='الجواب الصحيح: '+eqH(a,b,r);app.querySelector('#eq').classList.add('shake');beep(false);setTimeout(()=>speak(say(a,b)),300)}
+    nx.style.display='block';if(ok)setTimeout(()=>{if(view==='quiz'&&Q&&nx.isConnected)nx.click()},900)};
+  app.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{const v=+x.dataset.o;if(done)return;x.classList.add(v===r?'ok':'no');if(v!==r)app.querySelector(`[data-o="${r}"]`).classList.add('ok');finish(v)});
+  app.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{if(done)return;const d=x.dataset.d;
+    if(d==='del')typed=typed.slice(0,-1);else if(d==='ok'){if(typed)finish(+typed);return}else if(typed.length<3)typed+=d;an.textContent=typed||'?'});
+  nx.onclick=()=>{Q.i++;quiz()}}
+/* ---- vue : défi 60 s ---- */
+let R=null;
+function race(){
+  if(!R||R.over){
+    const last=R&&R.over?R:null;
+    app.innerHTML=`<h2>تحدّي الدقيقة</h2><p class="sub">أجب عن أكبر عدد ممكن من الأسئلة في <span class="n">60</span> ثانية. كلّ جواب صحيح = نقطة، و<span class="n">3</span> متتالية = نقطة إضافية!</p>
+    ${last?`<div class="card q pop" style="margin-bottom:14px"><h2>انتهى الوقت!</h2><div class="eq" style="color:var(--coral)"><span class="n">${last.score}</span></div><p class="sub" style="margin:0">${last.rec?'🏆 رقم قياسي جديد!':'أفضل نتيجة: <span class="n">'+st.best+'</span>'}</p></div>`:''}
+    <div class="card"><b>الجداول</b><div class="chips">${COL.map((c,i)=>`<button class="chip ${qcfg.tables.includes(i+1)?'on':''}" style="--c:${c}" data-t="${i+1}"><span class="n">${i+1}</span></button>`).join('')}<button class="chip" id="alls">الكلّ</button></div>
+    <div class="stat" style="margin-bottom:12px"><b class="n">${st.best}</b><span>أفضل نتيجة لك</span></div>
+    <button class="pri big" id="go">${last?'حاول مرّة أخرى':'ابدأ التحدّي'} ▶</button></div>`;
+    app.querySelectorAll('.chip[data-t]').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;qcfg.tables=qcfg.tables.includes(t)?qcfg.tables.filter(x=>x!==t):[...qcfg.tables,t].sort((a,b)=>a-b);if(!qcfg.tables.length)qcfg.tables=[t];S.set('qcfg',qcfg);R=last;race()});
+    app.querySelector('#alls').onclick=()=>{qcfg.tables=[1,2,3,4,5,6,7,8,9,10];S.set('qcfg',qcfg);R=last;race()};
+    app.querySelector('#go').onclick=()=>{R={left:60,end:Date.now()+60000,score:0,combo:0,over:false,q:null};nextR();R.timer=setInterval(tickR,250);race()};return}
+  const [a,b]=R.q;let typed='';
+  app.innerHTML=`<div class="timer"><span>⏱ <span class="n" id="tl">${R.left}</span></span><span>النقاط: <span class="n" id="sc2">${R.score}</span></span></div>
+  <div class="prog"><i id="tb" style="width:${R.left/60*100}%;background:var(--coral)"></i></div>
+  <div class="card q"><div class="eq" id="eq"><span class="n">${a} × ${b} = <span class="ans" id="an">?</span></span></div><div class="fb" id="fb">${R.combo>=3?'🔥 '+R.combo:''}</div>
+  <div class="pad">${[7,8,9,4,5,6,1,2,3].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button data-d="del" aria-label="مسح">⌫</button><button data-d="0">0</button><button class="okk" data-d="ok" aria-label="تأكيد">✓</button></div></div>`;
+  const an=app.querySelector('#an');
+  app.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{const d=x.dataset.d;
+    if(d==='del')typed=typed.slice(0,-1);else if(d==='ok'){if(!typed)return;const ok=+typed===a*b;record(a,b,ok);
+      if(ok){R.combo++;R.score+=1+(R.combo%3===0?1:0);beep(true)}else{R.combo=0;beep(false);toast(`${a} × ${b} = ${a*b}`)}
+      nextR();race();return}else if(typed.length<3)typed+=d;
+    an.textContent=typed||'?';if(typed&&+typed===a*b&&String(a*b).length===typed.length){app.querySelector('[data-d="ok"]').click()}});
+}
+function tickR(){if(!R||R.over)return;const left=Math.max(0,Math.ceil((R.end-Date.now())/1000));R.left=left;
+  const tl=document.getElementById('tl'),tb=document.getElementById('tb');if(tl)tl.textContent=left;if(tb)tb.style.width=((R.end-Date.now())/600)+'%';
+  if(left<=0){clearInterval(R.timer);R.over=true;R.rec=R.score>st.best;if(R.rec){st.best=R.score;save()}beep(true);if(view==='race')race()}}
+function nextR(){let q;do{q=makeQs(qcfg.tables,1)[0]}while(R.q&&q[0]===R.q[0]&&q[1]===R.q[1]&&qcfg.tables.length*10>1);R.q=q}
+/* ---- vue : progrès ---- */
+function prog(){
+  const acc=st.ans?Math.round(st.ok/st.ans*100):0,wk=weak().length;
+  const clr=m=>m==null?'var(--soft)':m>=3?'#22b07d':m===2?'#8fd694':m===1?'#ffd166':'#ff8a73';
+  app.innerHTML=`<h2>تقدّمي</h2><p class="sub">كلّ جواب صحيح يقرّبك من إتقان الجدول.</p>
+  <div class="stats"><div class="stat"><b class="n">${st.ans}</b><span>سؤال مُجاب</span></div><div class="stat"><b class="n">${acc}%</b><span>نسبة الصواب</span></div>
+  <div class="stat"><b class="n">${st.best}</b><span>أفضل نتيجة في التحدّي</span></div><div class="stat"><b class="n">${streak()}</b><span>أيام متتالية</span></div></div>
+  <div class="card" style="margin-bottom:14px"><b>إتقان الجداول</b><div class="tm" style="margin-top:10px">${COL.map((c,i)=>{const p=Math.round(mastery(i+1)*100);return `<div><span class="t n" style="background:${c}">×${i+1}</span><span class="b"><i style="width:${p}%;background:${c}"></i></span><span class="p n">${p}%</span></div>`}).join('')}</div></div>
+  <div class="card" style="margin-bottom:14px"><b>خريطة الضرب</b><div class="lg"><span><i style="background:var(--soft)"></i>لم يُجرَّب</span><span><i style="background:#ff8a73"></i>يحتاج مراجعة</span><span><i style="background:#ffd166"></i>بداية</span><span><i style="background:#8fd694"></i>جيّد</span><span><i style="background:#22b07d"></i>مُتقَن</span></div>
+  <div class="mtx"><span class="h">×</span>${Array.from({length:10},(_,j)=>`<span class="h">${j+1}</span>`).join('')}${Array.from({length:10},(_,i)=>`<span class="h">${i+1}</span>`+Array.from({length:10},(_,j)=>{const r=M[key(i+1,j+1)];return `<i style="background:${clr(r?r.m:null)}" title="${i+1}×${j+1}"></i>`}).join('')).join('')}</div></div>
+  ${wk?`<button class="pri big" id="wk">راجع أخطائي (<span class="n">${wk}</span>)</button>`:''}
+  <button class="sec big" id="rs" style="margin-top:10px">إعادة التقدّم من البداية</button><p class="sub" id="rsm" style="margin-top:6px"></p>`;
+  const w=app.querySelector('#wk');if(w)w.onclick=()=>{const p=weak();Q={qs:makeQs([],Math.min(10,Math.max(5,p.length)),p),i:0,ok:0,miss:[],mode:qcfg.mode};location.hash='quiz'};
+  let arm=false;app.querySelector('#rs').onclick=()=>{if(!arm){arm=true;app.querySelector('#rsm').textContent='اضغط مرّة أخرى للتأكيد: سيُحذف كلّ التقدّم والنجوم.';return}
+    M={};st={stars:0,ans:0,ok:0,best:0,days:{}};save();head();prog()}}
+/* ---- navigation ---- */
+let view='learn';
+function route(){hush();if(R&&R.timer){clearInterval(R.timer);if(!R.over){R=null}}
+  const h=location.hash.slice(1);const nv=['learn','quiz','race','prog'].includes(h)?h:'learn';
+  if(view==='quiz'&&nv!=='quiz')Q=null;
+  view=nv;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+  ({learn,quiz,race,prog})[view]();scrollTo(0,0)}
+addEventListener('hashchange',route);
+const AppP=window.Capacitor?.Plugins?.App;
+if(AppP)P(()=>AppP.addListener('backButton',()=>{
+  if(view==='learn'&&tbl){tbl=0;hush();learn()}
+  else if(view==='quiz'&&Q){Q=null;quiz()}
+  else if(view==='race'&&R&&!R.over){clearInterval(R.timer);R=null;race()}
+  else if(view!=='learn')location.hash='learn';else AppP.exitApp()})).catch(()=>{});
+try{speechSynthesis.getVoices()}catch(e){}
+paintSnd();head();route();
+}
+</script>
+</body>
+</html>
