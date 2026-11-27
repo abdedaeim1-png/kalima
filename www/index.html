@@ -18,10 +18,8 @@
    PICTURE: la page de lecture elle-même + couvertures dessinées
    COLOUR and TYPE: encre sarcelle profonde, papier blanc, surligneur orange, vert "j'apprends"; Literata pour le texte, Rubik pour l'interface et l'arabe
    LAYOUT: barre de progrès en haut, page de livre centrée, fiche mot flottante */
-:root{color-scheme:light dark;
---bg:light-dark(#eef2f1,#0c1517);--paper:light-dark(#ffffff,#152326);--ink:light-dark(#12262b,#e7efee);--mute:light-dark(#5b6f73,#93a7aa);
---teal:#0e3b43;--teal2:light-dark(#d8e8e8,#1d3a40);--hi:#f6a04d;--hiS:light-dark(#ffe2c4,#5a3a1b);--go:#1fa866;--know:#f2b632;--line:light-dark(#dde5e4,#25383c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#eef2f1;--paper:#ffffff;--ink:#12262b;--mute:#5b6f73;--teal:#0e3b43;--teal2:#d8e8e8;--hi:#f6a04d;--hiS:#ffe2c4;--go:#1fa866;--know:#f2b632;--line:#dde5e4}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1517;--paper:#152326;--ink:#e7efee;--mute:#93a7aa;--teal2:#1d3a40;--hiS:#5a3a1b;--line:#25383c}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px}
@@ -114,7 +112,8 @@ body.story{background:var(--sbg);background-image:var(--pat);background-size:180
   <div class="stat"><b id="nw">+0</b> mots<br>appris</div>
   <nav><a href="#library" data-v="library">Livres</a><a href="#words" data-v="words">Mes mots</a></nav>
 </header>
-<main id="app"></main>
+<main id="app"><p style="padding:20px">Chargement…</p></main>
+<script>window.onerror=function(m,s,l,c){var d=document.getElementById("app");if(d)d.insertAdjacentHTML("afterbegin","<div style=\"background:#fee;color:#900;padding:12px;margin:10px;border-radius:10px;font:14px sans-serif\">Erreur : "+String(m).replace(/</g,"&lt;")+" (ligne "+l+")<br>"+navigator.userAgent.replace(/</g,"&lt;")+"</div>")};</script>
 <div class="pop" id="pop" role="dialog" aria-label="Traduction"></div>
 
 <script>
@@ -348,7 +347,7 @@ function reader(){
   const html=book.p.map((p,pi)=>'<p>'+p.split(/([A-Za-z]+(?:[’'][A-Za-z]+)?)/).map((s,i)=>{
     if(i%2===0)return esc(s);const id=toks.length;toks.push({pi,w:s});return `<span class="w" data-t="${id}">${esc(s)}</span>`}).join('')+'</p>').join('');
   const bg=BG[book.id];document.body.classList.toggle('story',!!bg);
-  if(bg){document.body.style.setProperty('--sbg',bg[0]);document.body.style.setProperty('--pat',bg[1])}
+  if(bg){const dk=matchMedia('(prefers-color-scheme: dark)').matches,mm=bg[0].match(/light-dark\((#\w+),(#\w+)\)/);document.body.style.setProperty('--sbg',mm?(dk?mm[2]:mm[1]):bg[0]);document.body.style.setProperty('--pat',bg[1])}
   const scene=SCENES[book.id]||`<rect width="1000" height="340" fill="#0e3b43"/>${rep(8,i=>`<rect x="${60+i*115}" y="${120+(i%3)*20}" width="70" height="${220-(i%3)*20}" rx="6" fill="${['#f6a04d','#1fa866','#f2b632','#8fd3f4'][i%4]}"/>`)}<rect y="300" width="1000" height="40" fill="#08262c"/>`;
   app.innerHTML=`<div class="tools"><button class="sec" id="back">← Livres</button><span class="sp">${book.lvl?esc(book.lvl)+' · ':''}${book.p.join(' ').split(/\s+/).length} mots</span></div>
   <div class="stage"><svg viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene}</svg><h1>${esc(book.title)}</h1>${book.ar?`<div class="ar">${esc(book.ar)}</div>`:''}</div>
